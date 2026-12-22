@@ -1,11 +1,9 @@
 import Layout from "@/components/site/Layout";
 import PageHero from "@/components/site/PageHero";
 
-import thaisPhoto from "@/assets/equipe/thais-rodrigues.jpeg";
 import joaoPhoto from "@/assets/equipe/joao-gustavo.jpeg";
 import isadoraPhoto from "@/assets/equipe/isadora-ledo.jpeg";
 import jessikaPhoto from "@/assets/equipe/jessika-rodrigues.jpeg";
-import marianaPhoto from "@/assets/equipe/mariana-benvenuto.jpeg";
 import mariaFernandaPhoto from "@/assets/equipe/maria-fernanda.jpeg";
 import dayanePhoto from "@/assets/equipe/dayane-cardoso.jpeg";
 
@@ -41,15 +39,6 @@ const groups: Group[] = [
     area: "Nutrologia",
     members: [
       { name: "Dra. Maria Fernanda", role: "Nutróloga", bio: "Atendimento voltado ao equilíbrio metabólico, prevenção de doenças, longevidade e promoção de hábitos saudáveis.", photo: mariaFernandaPhoto },
-      { name: "Dra. Vitória Amorim", role: "Nutróloga", credentials: "CRM 250036-SP", bio: "Especialista em saúde metabólica, emagrecimento, longevidade e performance, desenvolvendo estratégias personalizadas para promover saúde e qualidade de vida." },
-      { name: "Dra. Yasmim Aires", role: "Nutróloga", credentials: "CRM 243257-SP", bio: "Atua em emagrecimento, reposição hormonal e medicina do estilo de vida, auxiliando pacientes na transformação da saúde e da composição corporal." },
-    ],
-  },
-  {
-    area: "Ginecologia",
-    members: [
-      { name: "Dra. Mariana Benvenuto", role: "Ginecologista", bio: "Atendimento integral à saúde da mulher, com foco em prevenção, acompanhamento ginecológico, saúde hormonal e qualidade de vida feminina.", photo: marianaPhoto },
-      { name: "Dra. Natalia Dalfré", role: "Ginecologista e Obstetra", bio: "Atuação focada em ginecologia geral, ginecologia integrativa e estética íntima, promovendo cuidado individualizado e bem-estar feminino em todas as fases da vida." },
     ],
   },
   {
@@ -72,12 +61,6 @@ const groups: Group[] = [
     ],
   },
   {
-    area: "Geriatria",
-    members: [
-      { name: "Dr. Moisés", role: "Geriatra", bio: "Especialista em envelhecimento saudável, prevenção de fragilidades e promoção da autonomia e qualidade de vida na terceira idade." },
-    ],
-  },
-  {
     area: "Pediatria",
     members: [
       { name: "Dra. Jéssika Rodrigues", role: "Pediatra e Gastropediatra", bio: "Atua no acompanhamento do desenvolvimento infantil e no tratamento das principais condições gastrointestinais da infância.", photo: jessikaPhoto },
@@ -86,12 +69,8 @@ const groups: Group[] = [
   {
     area: "Movimento & Performance",
     members: [
-      { name: "Thaís Rodrigues", role: "Fisioterapia Esportiva · Biomecânica · Yoga", bio: "Especialista em fisioterapia esportiva, biomecânica da corrida e reabilitação funcional, com foco em performance e prevenção de lesões.", photo: thaisPhoto },
       { name: "Giovanni Souza", role: "Fisioterapeuta", bio: "Atendimento voltado à recuperação funcional, reabilitação musculoesquelética e melhora da qualidade de movimento." },
       { name: "Varley Maronezi", role: "Fisioterapeuta", bio: "Especialista em reabilitação ortopédica e funcional, auxiliando pacientes na recuperação e prevenção de lesões." },
-      { name: "Matheus", role: "Personal Trainer", bio: "Atua no desenvolvimento de programas de treinamento personalizados voltados à saúde, condicionamento físico e performance." },
-      { name: "Gustavo", role: "Personal Trainer", bio: "Especialista em treinamento físico individualizado, auxiliando pacientes na conquista de objetivos relacionados à saúde e qualidade de vida." },
-      { name: "Lucas", role: "Personal Trainer", bio: "Atua na orientação de exercícios físicos e desenvolvimento de hábitos saudáveis, promovendo bem-estar e desempenho físico." },
     ],
   },
   {
@@ -184,14 +163,14 @@ export default function Equipe() {
               >
                 {g.members.map(m => (
                 <article key={m.name} className="bg-navy hover:bg-sage/5 transition-colors flex items-stretch min-h-[220px]">
-                    <div className="w-36 sm:w-40 lg:w-44 shrink-0 bg-sage/10 border-r border-sage/15 flex items-center justify-center overflow-hidden">
+                    <div className="w-24 sm:w-40 lg:w-44 shrink-0 bg-sage/10 border-r border-sage/15 flex items-center justify-center overflow-hidden">
                       {m.photo ? (
                         <img src={m.photo} alt={m.name} className="w-full h-full object-cover" loading="lazy" />
                       ) : (
                         <span className="font-display text-3xl text-sage-light italic">{initialsOf(m.name)}</span>
                       )}
                     </div>
-                    <div className="p-7 flex-1 flex flex-col justify-center">
+                    <div className="min-w-0 p-4 sm:p-7 flex-1 flex flex-col justify-center break-words">
                       <span className="block text-[10px] tracking-[0.3em] uppercase text-sage">{m.role}</span>
                       <h3 className="mt-2 font-display text-xl text-white leading-tight">{m.name}</h3>
                       {m.credentials && <p className="mt-1 text-xs text-white/40">{m.credentials}</p>}
