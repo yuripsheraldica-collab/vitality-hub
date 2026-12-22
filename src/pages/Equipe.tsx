@@ -6,8 +6,10 @@ import isadoraPhoto from "@/assets/equipe/isadora-ledo.jpeg";
 import jessikaPhoto from "@/assets/equipe/jessika-rodrigues.jpeg";
 import mariaFernandaPhoto from "@/assets/equipe/maria-fernanda.jpeg";
 import dayanePhoto from "@/assets/equipe/dayane-cardoso.jpeg";
+import joaoVictorPhoto from "@/assets/equipe/joao-victor-marcelino.jpg.asset.json";
+import leticiaPhoto from "@/assets/equipe/leticia-marabesi-marcelino.jpg.asset.json";
 
-type Member = { name: string; role: string; credentials?: string; bio: string; featured?: boolean; photo?: string };
+type Member = { name: string; role: string; credentials?: string; bio: string; featured?: boolean; photo?: string; preservePortrait?: boolean };
 type Group = { area: string; members: Member[] };
 
 const initialsOf = (name: string) =>
@@ -42,10 +44,31 @@ const groups: Group[] = [
     ],
   },
   {
+    area: "Endocrinologia",
+    members: [
+      {
+        name: "Dr. João Victor S. B. Marcelino",
+        role: "Médico · Atuação em Endocrinologia e Metabologia",
+        credentials: "CRM-SP 258909 · Pós-graduado · Não especialista",
+        bio: "Formado pela Universidade Anhembi Morumbi, com pós-graduação em Endocrinologia e Metabologia e em Medicina do Esporte pelo Hospital Israelita Albert Einstein. Atua no acompanhamento do emagrecimento, controle do diabetes, alterações da tireoide e saúde hormonal, além do cuidado metabólico de quem pratica atividades físicas. Seu atendimento contempla medicina preventiva, longevidade e testes genéticos, conforme avaliação individual.",
+        photo: `https://institute-care-hub.lovable.app${joaoVictorPhoto.url}`,
+        preservePortrait: true,
+      },
+    ],
+  },
+  {
     area: "Cardiologia",
     members: [
       { name: "Dr. Rafael Rosa", role: "Cardiologista", bio: "Atua na prevenção, diagnóstico e acompanhamento das doenças cardiovasculares, promovendo saúde, segurança e longevidade." },
       { name: "Dr. João Gustavo", role: "Cardiologista", bio: "Especialista em cardiologia preventiva, com foco em avaliação cardiovascular integrada à saúde metabólica e à qualidade de vida.", photo: joaoPhoto },
+      {
+        name: "Dra. Letícia Marabesi Marcelino",
+        role: "Médica · Atuação em Cardiologia",
+        credentials: "CRM-SP 258938 · Pós-graduada · Não especialista",
+        bio: "Formada pela Universidade Anhembi Morumbi, com pós-graduação em Cardiologia pelo Hospital Israelita Albert Einstein e experiência em urgência e emergência. Atua na avaliação do risco cardiovascular associado à performance, no acompanhamento da pressão arterial e do colesterol e no cuidado do emagrecimento com monitoramento cardiovascular. Seu atendimento é voltado à prevenção, longevidade e acompanhamento integral da saúde.",
+        photo: `https://institute-care-hub.lovable.app${leticiaPhoto.url}`,
+        preservePortrait: true,
+      },
     ],
   },
   {
@@ -158,14 +181,14 @@ export default function Equipe() {
                     ? "md:grid-cols-1"
                     : g.members.length === 2
                     ? "md:grid-cols-2"
-                    : "md:grid-cols-2 lg:grid-cols-3"
+                    : "md:grid-cols-2 [&>*:last-child:nth-child(odd)]:md:col-span-2"
                 }`}
               >
                 {g.members.map(m => (
-                <article key={m.name} className="bg-navy hover:bg-sage/5 transition-colors flex items-stretch min-h-[220px]">
-                    <div className="w-24 sm:w-40 lg:w-44 shrink-0 bg-sage/10 border-r border-sage/15 flex items-center justify-center overflow-hidden">
+                <article key={m.name} className={`bg-navy hover:bg-sage/5 transition-colors flex items-stretch min-h-[220px] ${m.preservePortrait ? "flex-col sm:flex-row" : ""}`}>
+                    <div className={`${m.preservePortrait ? "w-full sm:w-40 lg:w-44 self-start" : "w-24 sm:w-40 lg:w-44"} shrink-0 bg-sage/10 border-r border-sage/15 flex items-center justify-center overflow-hidden`}>
                       {m.photo ? (
-                        <img src={m.photo} alt={m.name} className="w-full h-full object-cover" loading="lazy" />
+                        <img src={m.photo} alt={m.name} className={`w-full ${m.preservePortrait ? "h-auto" : "h-full object-cover"}`} loading="lazy" />
                       ) : (
                         <span className="font-display text-3xl text-sage-light italic">{initialsOf(m.name)}</span>
                       )}
