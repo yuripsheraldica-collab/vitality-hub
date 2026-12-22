@@ -2,7 +2,7 @@ import Layout from "@/components/site/Layout";
 import PageHero from "@/components/site/PageHero";
 import {
   Stethoscope, Activity, Dumbbell, Sparkles, Heart, Apple,
-  ShieldPlus, HeartPulse, Hourglass, Scan, Baby, Brain, Bone, Droplets, Hand, Flame, FlaskConical, BrainCog
+  HeartPulse, Hourglass, Scan, Baby, Brain, Bone, Droplets, Hand, Flame, FlaskConical, BrainCog
 } from "lucide-react";
 
 const items: [any, string, string, string, string[]][] = [
@@ -27,9 +27,6 @@ const items: [any, string, string, string, string[]][] = [
   [Heart, "Médica", "Cardiologia",
     "Saúde do coração com investigação aprofundada e foco em prevenção. Avaliamos risco cardiovascular, ajustamos estilo de vida e acompanhamos doenças crônicas com proximidade real.",
     ["Avaliação de risco cardiovascular", "Check-up cardiológico completo", "Acompanhamento de hipertensão e arritmias", "Liberação para atividade física"]],
-  [ShieldPlus, "Médica", "Ginecologia",
-    "Saúde da mulher em todas as fases — da adolescência à menopausa. Atendimento acolhedor, integrado com nutrição, psicologia e fisioterapia pélvica quando necessário.",
-    ["Consulta ginecológica preventiva", "Acompanhamento hormonal e climatério", "Saúde íntima e bem-estar", "Planejamento reprodutivo"]],
   [Hourglass, "Médica", "Geriatria",
     "Cuidado especializado para a maturidade, com foco em autonomia, longevidade e qualidade de vida. Avaliação ampla — física, cognitiva, emocional e funcional — com plano integrado.",
     ["Avaliação geriátrica ampla", "Prevenção de quedas e sarcopenia", "Manejo de polifarmácia", "Suporte familiar e cuidadores"]],
